@@ -1,0 +1,204 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0;font-family:var(--font-sans)}
+.section{margin-bottom:2rem}
+.sec-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:1rem}
+.box{padding:10px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;text-align:center;min-width:110px}
+.arrow{font-size:18px;color:var(--color-text-tertiary);padding:0 6px;flex-shrink:0}
+.box-data{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB}
+.box-train{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459}
+.box-test{background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27}
+.box-model{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC}
+.box-err{background:#FCEBEB;color:#791F1F;border:0.5px solid #F09595}
+.box-ok{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5}
+.split-vis{display:flex;height:28px;border-radius:var(--border-radius-md);overflow:hidden;margin:8px 0 4px;border:0.5px solid var(--color-border-tertiary)}
+.split-train{background:#639922;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#EAF3DE;width:80%}
+.split-test{background:#EF9F27;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#412402;width:20%}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1rem}
+.mcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px}
+.mcard-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:4px}
+.mcard-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.mcard-val{font-size:20px;font-weight:500;margin-bottom:2px}
+.mcard-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.good{color:#1D9E75}.warn{color:#BA7517}.bad{color:#A32D2D}
+.formula{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);margin:6px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.panel-head{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
+.badge-clf{background:#EEEDFE;color:#3C3489}
+.badge-reg{background:#E1F5EE;color:#085041}
+.row-metric{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row-metric:last-child{border-bottom:none}
+.rm-name{font-size:12px;color:var(--color-text-secondary)}
+.rm-val{font-size:12px;font-weight:500;font-family:var(--font-mono)}
+.tag-good{color:#0F6E56}.tag-bad{color:#993C1D}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start}
+.step-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.step-num-a{background:#EEEDFE;color:#3C3489}
+.step-num-b{background:#E1F5EE;color:#085041}
+.step-text{font-size:12px;color:var(--color-text-secondary);line-height:1.6;padding-top:2px}
+.step-text strong{color:var(--color-text-primary);font-weight:500}
+.note{font-size:11px;color:var(--color-text-tertiary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;margin-top:8px;line-height:1.6}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">ML train test split and error calculation visual explainer in Hinglish</h2>
+
+<div class="section">
+<div class="sec-title">Pura ML Pipeline — Step by Step</div>
+<div class="flow">
+  <div class="box box-data">Raw Data<br><span style="font-size:10px;opacity:.8">1920 F1 records</span></div>
+  <div class="arrow">→</div>
+  <div class="box box-train">Training Set<br><span style="font-size:10px;opacity:.8">80% = 1536</span></div>
+  <div class="arrow">+</div>
+  <div class="box box-test">Testing Set<br><span style="font-size:10px;opacity:.8">20% = 384</span></div>
+  <div class="arrow">→</div>
+  <div class="box box-model">Model Train<br><span style="font-size:10px;opacity:.8">fit() karo</span></div>
+  <div class="arrow">→</div>
+  <div class="box box-err">Predict karo<br><span style="font-size:10px;opacity:.8">test pe</span></div>
+  <div class="arrow">→</div>
+  <div class="box box-ok">Error Calculate<br><span style="font-size:10px;opacity:.8">metrics</span></div>
+</div>
+<div class="split-vis">
+  <div class="split-train">Training Data — 80%</div>
+  <div class="split-test">Test — 20%</div>
+</div>
+<div class="note">Training data se model seekhta hai. Test data model ne kabhi dekha nahi — isliye real performance pata chalti hai. Agar test pe bhi accha kare toh model sach mein accha hai!</div>
+</div>
+
+<div class="two-col">
+<div class="panel">
+  <div class="panel-head">Classification <span class="badge badge-clf">Haan / Nahi</span></div>
+  <div class="steps">
+    <div class="step"><div class="step-num step-num-a">1</div><div class="step-text"><strong>Data split karo:</strong> train_test_split() — 80/20</div></div>
+    <div class="step"><div class="step-num step-num-a">2</div><div class="step-text"><strong>Scale karo:</strong> StandardScaler — sab features same scale pe</div></div>
+    <div class="step"><div class="step-num step-num-a">3</div><div class="step-text"><strong>Train karo:</strong> model.fit(X_train, y_train)</div></div>
+    <div class="step"><div class="step-num step-num-a">4</div><div class="step-text"><strong>Predict karo:</strong> model.predict(X_test)</div></div>
+    <div class="step"><div class="step-num step-num-a">5</div><div class="step-text"><strong>Error calculate karo:</strong> accuracy, F1, confusion matrix</div></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="panel-head">Regression <span class="badge badge-reg">Number predict</span></div>
+  <div class="steps">
+    <div class="step"><div class="step-num step-num-b">1</div><div class="step-text"><strong>Data split karo:</strong> train_test_split() — 80/20</div></div>
+    <div class="step"><div class="step-num step-num-b">2</div><div class="step-text"><strong>Scale karo:</strong> StandardScaler — zaroori hai</div></div>
+    <div class="step"><div class="step-num step-num-b">3</div><div class="step-text"><strong>Train karo:</strong> model.fit(X_train, y_train)</div></div>
+    <div class="step"><div class="step-num step-num-b">4</div><div class="step-text"><strong>Predict karo:</strong> model.predict(X_test)</div></div>
+    <div class="step"><div class="step-num step-num-b">5</div><div class="step-text"><strong>Error calculate karo:</strong> MAE, RMSE, R²</div></div>
+  </div>
+</div>
+</div>
+
+<div class="section" style="margin-top:1.5rem">
+<div class="sec-title">Classification Error Metrics — Kya calculate hota hai?</div>
+<div class="card-grid">
+  <div class="mcard">
+    <div class="mcard-label">metric 1</div>
+    <div class="mcard-name">Accuracy</div>
+    <div class="mcard-val good">0.9667</div>
+    <div class="formula">correct / total</div>
+    <div class="mcard-desc">96.67% baar sahi predict kiya. Sabse simple metric.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 2</div>
+    <div class="mcard-name">Error Rate</div>
+    <div class="mcard-val warn">0.0333</div>
+    <div class="formula">1 - Accuracy</div>
+    <div class="mcard-desc">3.33% baar galat tha. Accuracy ka ulta.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 3</div>
+    <div class="mcard-name">Precision</div>
+    <div class="mcard-val good">0.94</div>
+    <div class="formula">TP / (TP + FP)</div>
+    <div class="mcard-desc">Jitna "Podium" bola, usme se kitne sach mein podium the.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 4</div>
+    <div class="mcard-name">Recall</div>
+    <div class="mcard-val good">0.91</div>
+    <div class="formula">TP / (TP + FN)</div>
+    <div class="mcard-desc">Actual podiums mein se kitne pakde. Miss mat karo!</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 5</div>
+    <div class="mcard-name">F1-Score</div>
+    <div class="mcard-val good">0.925</div>
+    <div class="formula">2 × P × R / (P + R)</div>
+    <div class="mcard-desc">Precision aur Recall ka balance — best single metric.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 6</div>
+    <div class="mcard-name">ROC-AUC</div>
+    <div class="mcard-val good">0.97</div>
+    <div class="formula">area under curve</div>
+    <div class="mcard-desc">1.0 = perfect. 0.5 = random guess. Discrimination power.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">Regression Error Metrics — Kya calculate hota hai?</div>
+<div class="card-grid">
+  <div class="mcard">
+    <div class="mcard-label">metric 1</div>
+    <div class="mcard-name">MAE</div>
+    <div class="mcard-val warn">2.31 pos</div>
+    <div class="formula">avg |actual - pred|</div>
+    <div class="mcard-desc">Average mein 2.31 positions ki galti. Samajhne mein aasaan.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 2</div>
+    <div class="mcard-name">MSE</div>
+    <div class="mcard-val bad">8.94</div>
+    <div class="formula">avg (actual - pred)²</div>
+    <div class="mcard-desc">Badi galtiyaan square hoti hain — zyada penalize. Unit square mein.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 3</div>
+    <div class="mcard-name">RMSE</div>
+    <div class="mcard-val warn">2.99 pos</div>
+    <div class="formula">√MSE</div>
+    <div class="mcard-desc">MSE ka square root — original unit mein. MAE se hamesha bada ya equal.</div>
+  </div>
+  <div class="mcard">
+    <div class="mcard-label">metric 4</div>
+    <div class="mcard-name">R² Score</div>
+    <div class="mcard-val good">0.937</div>
+    <div class="formula">1 - SS_res/SS_tot</div>
+    <div class="mcard-desc">93.7% variation explain kiya. 1=perfect, 0=useless, &lt;0=worst.</div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">F1 Project mein exactly kya tha — quick check</div>
+<div class="two-col">
+<div class="panel">
+  <div class="panel-head">Classification — Podium? <span class="badge badge-clf">haan = 1 / nahi = 0</span></div>
+  <div class="row-metric"><span class="rm-name">Train samples</span><span class="rm-val">1536</span></div>
+  <div class="row-metric"><span class="rm-name">Test samples</span><span class="rm-val">384</span></div>
+  <div class="row-metric"><span class="rm-name">Models trained</span><span class="rm-val">5</span></div>
+  <div class="row-metric"><span class="rm-name">Best Accuracy</span><span class="rm-val tag-good">~96%+</span></div>
+  <div class="row-metric"><span class="rm-name">Best Error Rate</span><span class="rm-val tag-good">&lt;4%</span></div>
+  <div class="row-metric"><span class="rm-name">Best F1-Score</span><span class="rm-val tag-good">~0.93+</span></div>
+  <div class="row-metric"><span class="rm-name">Confusion matrix</span><span class="rm-val tag-good">haan, sab 5 ke</span></div>
+</div>
+<div class="panel">
+  <div class="panel-head">Regression — Position 1-20 <span class="badge badge-reg">exact number</span></div>
+  <div class="row-metric"><span class="rm-name">Train samples</span><span class="rm-val">1536</span></div>
+  <div class="row-metric"><span class="rm-name">Test samples</span><span class="rm-val">384</span></div>
+  <div class="row-metric"><span class="rm-name">Models trained</span><span class="rm-val">4</span></div>
+  <div class="row-metric"><span class="rm-name">Best MAE</span><span class="rm-val tag-good">~2-3 positions</span></div>
+  <div class="row-metric"><span class="rm-name">Best RMSE</span><span class="rm-val tag-good">~3-4 positions</span></div>
+  <div class="row-metric"><span class="rm-name">Best R²</span><span class="rm-val tag-good">~0.93+</span></div>
+  <div class="row-metric"><span class="rm-name">Actual vs Predicted plot</span><span class="rm-val tag-good">haan</span></div>
+</div>
+</div>
+</div>
+
+</div>
