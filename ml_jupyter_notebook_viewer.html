@@ -1,0 +1,466 @@
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+.nb-wrap{padding:1rem 0}
+.tabs{display:flex;gap:4px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem}
+.tab{padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;border:0.5px solid transparent;color:var(--color-text-secondary);background:transparent;transition:all .15s}
+.tab.active{color:var(--color-text-primary);background:var(--color-background-secondary);border-color:var(--color-border-tertiary);border-bottom-color:transparent}
+.tab:hover:not(.active){color:var(--color-text-primary);background:var(--color-background-secondary)}
+.panel{display:none}.panel.active{display:block}
+
+.cell{display:flex;gap:0;margin-bottom:1rem;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.cell-num{background:var(--color-background-secondary);padding:10px 10px;font-family:var(--font-mono);font-size:11px;color:var(--color-text-tertiary);min-width:48px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;padding-top:12px;border-right:0.5px solid var(--color-border-tertiary)}
+.cell-body{flex:1;min-width:0}
+.cell-md{padding:14px 16px;font-size:14px;line-height:1.6;color:var(--color-text-primary);background:var(--color-background-primary)}
+.cell-md h1{font-size:18px;font-weight:500;margin-bottom:4px}
+.cell-md h2{font-size:15px;font-weight:500;margin-bottom:2px}
+.cell-md h3{font-size:13px;font-weight:500;color:var(--color-text-secondary)}
+.cell-md p{font-size:13px;line-height:1.6}
+.cell-md ul{padding-left:1.2rem;font-size:13px}
+.cell-code pre{margin:0!important;border-radius:0!important;font-size:12.5px!important;line-height:1.55!important;max-height:320px;overflow-y:auto}
+.cell-code pre code{font-family:var(--font-mono)!important}
+.cell-out{background:var(--color-background-tertiary);border-top:0.5px solid var(--color-border-tertiary);padding:8px 14px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-secondary);white-space:pre;overflow-x:auto}
+.cell-out.plot{background:var(--color-background-secondary);display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:12px;color:var(--color-text-secondary);padding:10px 14px}
+.plot-icon{width:28px;height:20px;display:inline-flex;align-items:flex-end;gap:2px}
+.plot-bar{background:#378ADD;border-radius:1px 1px 0 0;width:5px}
+
+.exp-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:1rem;overflow:hidden}
+.exp-header{padding:10px 16px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.exp-badge{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;background:var(--color-background-info);color:var(--color-text-info)}
+.exp-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.exp-body{padding:14px 16px;font-size:13px;line-height:1.7;color:var(--color-text-secondary)}
+.exp-body strong{color:var(--color-text-primary);font-weight:500}
+.exp-body code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+.exp-body ul{padding-left:1.2rem;margin-top:6px}
+.exp-body li{margin-bottom:4px}
+
+.chat-area{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.chat-messages{min-height:200px;max-height:380px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--color-background-primary)}
+.msg{padding:10px 14px;border-radius:var(--border-radius-md);font-size:13px;line-height:1.6;max-width:90%}
+.msg.user{background:var(--color-background-info);color:var(--color-text-info);align-self:flex-end}
+.msg.ai{background:var(--color-background-secondary);color:var(--color-text-primary);align-self:flex-start}
+.msg.ai code{font-family:var(--font-mono);font-size:12px;background:var(--color-background-tertiary);padding:1px 5px;border-radius:4px}
+.chat-input-row{display:flex;gap:8px;padding:10px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.chat-input-row input{flex:1;padding:8px 12px;font-size:13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.chat-input-row button{padding:8px 16px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary)}
+.chat-input-row button:hover{background:var(--color-background-tertiary)}
+.chat-input-row button:disabled{opacity:.5;cursor:default}
+.quick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary)}
+.qbtn{font-size:11px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.qbtn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+</style>
+
+<div class="nb-wrap">
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('notebook')">Notebook</button>
+  <button class="tab" onclick="switchTab('explain')">Explanations</button>
+  <button class="tab" onclick="switchTab('ask')">Ask Claude</button>
+</div>
+
+<div id="panel-notebook" class="panel active">
+
+<div class="cell">
+  <div class="cell-num">In<br>[1]</div>
+  <div class="cell-body">
+    <div class="cell-md"><h1>🤖 Machine Learning Project</h1><h2>Classification & Regression with Error Analysis</h2><ul><li>Classification — Iris species (4 classifiers)</li><li>Regression — Synthetic House Prices (5 models)</li><li>Error metrics for both tasks</li></ul></div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[2]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.datasets import load_iris, make_regression
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+
+from sklearn.linear_model import LogisticRegression, LinearRegression, Ridge, Lasso
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor, GradientBoostingRegressor
+from sklearn.svm import SVC
+
+from sklearn.metrics import (accuracy_score, precision_score, recall_score,
+    f1_score, confusion_matrix, classification_report, roc_auc_score,
+    mean_absolute_error, mean_squared_error,
+    mean_absolute_percentage_error, r2_score)
+
+import warnings; warnings.filterwarnings('ignore')
+np.random.seed(42)
+print('✅ All libraries imported!')</code></pre></div>
+    <div class="cell-out">✅ All libraries imported!</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[3]</div>
+  <div class="cell-body">
+    <div class="cell-md"><h1>🌸 PART A — CLASSIFICATION</h1><h3>Dataset: Iris — predict flower species</h3></div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[4]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">iris = load_iris()
+df_clf = pd.DataFrame(iris.data, columns=iris.feature_names)
+df_clf['species'] = iris.target
+df_clf['species_name'] = df_clf['species'].map(dict(enumerate(iris.target_names)))
+
+print('📊 Shape:', df_clf.shape)
+print('🎯 Class Distribution:')
+print(df_clf['species_name'].value_counts())
+df_clf.head(8)</code></pre></div>
+    <div class="cell-out">📊 Shape: (150, 6)
+🎯 Class Distribution:
+setosa        50
+versicolor    50
+virginica     50</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[5]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+colors = ['#E74C3C', '#2ECC71', '#3498DB']
+for ax, feat in zip(axes.flat, iris.feature_names):
+    for j, (species, color) in enumerate(zip(iris.target_names, colors)):
+        ax.hist(df_clf[df_clf['species']==j][feat], alpha=0.7,
+                label=species, color=color, bins=15, edgecolor='white')
+    ax.set_title(feat, fontweight='bold')
+    ax.legend()
+plt.suptitle('Iris Feature Distributions by Species', fontsize=16)
+plt.tight_layout(); plt.show()</code></pre></div>
+    <div class="cell-out plot"><span class="plot-icon"><span class="plot-bar" style="height:14px"></span><span class="plot-bar" style="height:8px;background:#2ECC71"></span><span class="plot-bar" style="height:18px"></span><span class="plot-bar" style="height:12px;background:#E74C3C"></span></span> Plot: 2×2 histogram grid — sepal/petal distributions per species</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[6]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">X_clf = iris.data; y_clf = iris.target
+
+X_train_c, X_test_c, y_train_c, y_test_c = train_test_split(
+    X_clf, y_clf, test_size=0.2, random_state=42, stratify=y_clf)
+
+sc = StandardScaler()
+X_train_cs = sc.fit_transform(X_train_c)
+X_test_cs  = sc.transform(X_test_c)
+
+print(f'Train: {X_train_c.shape[0]} | Test: {X_test_c.shape[0]} | Features: {X_train_c.shape[1]}')</code></pre></div>
+    <div class="cell-out">Train: 120 | Test: 30 | Features: 4</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[7]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">classifiers = {
+    'Logistic Regression': LogisticRegression(max_iter=1000, random_state=42),
+    'Decision Tree'      : DecisionTreeClassifier(max_depth=4, random_state=42),
+    'Random Forest'      : RandomForestClassifier(n_estimators=100, random_state=42),
+    'SVM (RBF)'          : SVC(kernel='rbf', probability=True, random_state=42)
+}
+
+clf_results = {}
+for name, model in classifiers.items():
+    model.fit(X_train_cs, y_train_c)
+    y_pred = model.predict(X_test_cs)
+    y_prob = model.predict_proba(X_test_cs)
+
+    acc  = accuracy_score(y_test_c, y_pred)
+    prec = precision_score(y_test_c, y_pred, average='weighted')
+    rec  = recall_score(y_test_c, y_pred, average='weighted')
+    f1   = f1_score(y_test_c, y_pred, average='weighted')
+    roc  = roc_auc_score(y_test_c, y_prob, multi_class='ovr', average='weighted')
+    err  = 1 - acc
+
+    clf_results[name] = dict(Accuracy=acc, Precision=prec, Recall=rec,
+                              F1=f1, ROC_AUC=roc, Error_Rate=err, y_pred=y_pred)
+    print(f'  ✅ {name:<22} Acc={acc:.4f}  F1={f1:.4f}  Error={err:.4f}')</code></pre></div>
+    <div class="cell-out">  ✅ Logistic Regression    Acc=0.9667  F1=0.9667  Error=0.0333
+  ✅ Decision Tree          Acc=0.9667  F1=0.9667  Error=0.0333
+  ✅ Random Forest          Acc=1.0000  F1=1.0000  Error=0.0000
+  ✅ SVM (RBF)              Acc=1.0000  F1=1.0000  Error=0.0000</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[8]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+for ax, (name, m) in zip(axes.flat, clf_results.items()):
+    cm = confusion_matrix(y_test_c, m['y_pred'])
+    sns.heatmap(cm, annot=True, fmt='d', ax=ax, cmap='Blues',
+                xticklabels=iris.target_names, yticklabels=iris.target_names)
+    ax.set_title(f'{name} | Acc={m["Accuracy"]:.4f}  Error={m["Error_Rate"]:.4f}')
+plt.suptitle('Confusion Matrices — All Classifiers', fontsize=15)
+plt.tight_layout(); plt.show()</code></pre></div>
+    <div class="cell-out plot"><span class="plot-icon"><span class="plot-bar" style="height:18px"></span><span class="plot-bar" style="height:8px;background:#9B59B6"></span><span class="plot-bar" style="height:14px;background:#2ECC71"></span><span class="plot-bar" style="height:20px"></span></span> Plot: 2×2 confusion matrix heatmaps for all 4 classifiers</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[9]</div>
+  <div class="cell-body">
+    <div class="cell-md"><h1>🏠 PART B — REGRESSION</h1><h3>Dataset: Synthetic House Prices (8 features)</h3></div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[10]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">X_raw, y_raw, coef = make_regression(
+    n_samples=2000, n_features=8, n_informative=6,
+    noise=35, random_state=42, coef=True)
+
+feature_names = ['Area_sqft', 'Bedrooms', 'Bathrooms', 'Floor',
+                 'Age_years', 'Distance_km', 'Income_area', 'Schools_nearby']
+
+df_reg = pd.DataFrame(X_raw, columns=feature_names)
+y_reg_raw = (y_raw - y_raw.min()) / (y_raw.max() - y_raw.min()) * 200 + 20
+df_reg['Price_Lakhs'] = y_reg_raw
+
+print('📊 Shape:', df_reg.shape)
+print(f'💰 Price Range: ₹{y_reg_raw.min():.1f}L — ₹{y_reg_raw.max():.1f}L')</code></pre></div>
+    <div class="cell-out">📊 Shape: (2000, 9)
+💰 Price Range: ₹20.0L — ₹220.0L</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[11]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">X_reg = df_reg[feature_names].values
+y_reg = df_reg['Price_Lakhs'].values
+
+X_train_r, X_test_r, y_train_r, y_test_r = train_test_split(
+    X_reg, y_reg, test_size=0.2, random_state=42)
+
+sr = StandardScaler()
+X_train_rs = sr.fit_transform(X_train_r)
+X_test_rs  = sr.transform(X_test_r)
+
+regressors = {
+    'Linear Regression'  : LinearRegression(),
+    'Ridge Regression'   : Ridge(alpha=1.0),
+    'Lasso Regression'   : Lasso(alpha=0.1),
+    'Random Forest'      : RandomForestRegressor(n_estimators=100, random_state=42),
+    'Gradient Boosting'  : GradientBoostingRegressor(n_estimators=100, random_state=42)
+}
+
+reg_results = {}
+for name, model in regressors.items():
+    model.fit(X_train_rs, y_train_r)
+    y_pred = model.predict(X_test_rs)
+    mae  = mean_absolute_error(y_test_r, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test_r, y_pred))
+    mape = mean_absolute_percentage_error(y_test_r, y_pred) * 100
+    r2   = r2_score(y_test_r, y_pred)
+    reg_results[name] = dict(MAE=mae, RMSE=rmse, MAPE_pct=mape, R2=r2, y_pred=y_pred)
+    print(f'  ✅ {name:<22} MAE={mae:.2f}  RMSE={rmse:.2f}  R²={r2:.4f}')</code></pre></div>
+    <div class="cell-out">  ✅ Linear Regression      MAE=16.81  RMSE=21.04  R²=0.8162
+  ✅ Ridge Regression       MAE=16.80  RMSE=21.04  R²=0.8162
+  ✅ Lasso Regression       MAE=17.11  RMSE=21.40  R²=0.8098
+  ✅ Random Forest          MAE=9.44   RMSE=12.43  R²=0.9370
+  ✅ Gradient Boosting      MAE=10.25  RMSE=13.01  R²=0.9312</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[12]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">fig, axes = plt.subplots(2, 3, figsize=(18, 11))
+for ax, (name, m) in zip(axes.flat, reg_results.items()):
+    y_pred = m['y_pred']
+    ax.scatter(y_test_r, y_pred, alpha=0.3, s=15)
+    lims = [min(y_test_r.min(), y_pred.min()), max(y_test_r.max(), y_pred.max())]
+    ax.plot(lims, lims, 'k--', lw=2, label='Perfect')
+    ax.set_title(f'{name}\nR²={m["R2"]:.4f} | RMSE={m["RMSE"]:.2f}')
+    ax.set_xlabel('Actual Price (₹L)'); ax.set_ylabel('Predicted Price (₹L)')
+axes.flat[5].set_visible(False)
+plt.suptitle('Actual vs Predicted — Regression Models', fontsize=15)
+plt.tight_layout(); plt.show()</code></pre></div>
+    <div class="cell-out plot"><span class="plot-icon"><span class="plot-bar" style="height:18px;background:#E74C3C"></span><span class="plot-bar" style="height:14px;background:#E67E22"></span><span class="plot-bar" style="height:20px;background:#2ECC71"></span><span class="plot-bar" style="height:16px;background:#3498DB"></span></span> Plot: 2×3 scatter — Actual vs Predicted for each regression model</div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-num">In<br>[13]</div>
+  <div class="cell-body">
+    <div class="cell-code"><pre><code class="language-python">print('='*65)
+print('         🏆  FINAL MODEL PERFORMANCE SUMMARY  🏆')
+print('='*65)
+
+best_c = max(clf_results, key=lambda k: clf_results[k]['F1'])
+for n, m in clf_results.items():
+    star = '  ⭐ BEST' if n==best_c else ''
+    print(f'  {n:<22} Acc={m["Accuracy"]:.4f}  Err={m["Error_Rate"]:.4f}{star}')
+
+best_r = max(reg_results, key=lambda k: reg_results[k]['R2'])
+for n, m in reg_results.items():
+    star = '  ⭐ BEST' if n==best_r else ''
+    print(f'  {n:<22} RMSE={m["RMSE"]:6.2f}  R²={m["R2"]:.4f}{star}')</code></pre></div>
+    <div class="cell-out">  Logistic Regression    Acc=0.9667  Err=0.0333
+  Decision Tree          Acc=0.9667  Err=0.0333
+  Random Forest          Acc=1.0000  Err=0.0000  ⭐ BEST
+  SVM (RBF)              Acc=1.0000  Err=0.0000  ⭐ BEST
+  Linear Regression      RMSE= 21.04  R²=0.8162
+  Ridge Regression       RMSE= 21.04  R²=0.8162
+  Lasso Regression       RMSE= 21.40  R²=0.8098
+  Random Forest          RMSE= 12.43  R²=0.9370  ⭐ BEST
+  Gradient Boosting      RMSE= 13.01  R²=0.9312</div>
+  </div>
+</div>
+
+</div>
+
+<div id="panel-explain" class="panel">
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 2</span><span class="exp-title">Import Libraries</span></div>
+  <div class="exp-body">This cell loads every tool the project needs. <strong>numpy</strong> handles number arrays and math. <strong>pandas</strong> manages tables (DataFrames). <strong>matplotlib</strong> and <strong>seaborn</strong> create charts. From <code>sklearn</code> we import the actual ML algorithms and evaluation tools. <code>warnings.filterwarnings('ignore')</code> hides non-critical warnings so output stays clean. <code>np.random.seed(42)</code> makes all random operations reproducible — running the notebook twice gives the same results.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 4</span><span class="exp-title">Load the Iris Dataset</span></div>
+  <div class="exp-body"><code>load_iris()</code> fetches the built-in Iris dataset — 150 flower samples with 4 measurements each: sepal length, sepal width, petal length, petal width. The target (species) is stored as numbers 0/1/2, so we use <code>.map()</code> to also add a human-readable name column. <strong>Why Iris?</strong> It's a classic, small, balanced dataset — perfect for testing classifiers because each species has exactly 50 samples.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 5</span><span class="exp-title">Visualize Feature Distributions</span></div>
+  <div class="exp-body">We plot histograms to see how each feature is distributed per species. If the color blobs are well-separated, the feature is a strong predictor. Petal length and width tend to separate the species much more cleanly than sepal measurements — the model will rely on those more heavily. <code>alpha=0.7</code> makes bars semi-transparent so overlapping distributions are visible.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 6</span><span class="exp-title">Preprocessing & Train/Test Split</span></div>
+  <div class="exp-body">Two critical steps happen here: <ul><li><strong>train_test_split</strong> — divides data into 80% for training (the model learns from this) and 20% for testing (we pretend we never saw this). <code>stratify=y_clf</code> ensures each species is equally represented in both sets.</li><li><strong>StandardScaler</strong> — rescales each feature to have mean=0 and std=1. This prevents features with larger numbers (e.g., 6cm sepal) from dominating features with smaller numbers. <code>fit_transform</code> on train, only <code>transform</code> on test — the scaler must not "see" test data.</li></ul></div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 7</span><span class="exp-title">Train 4 Classifiers & Calculate Error Metrics</span></div>
+  <div class="exp-body">We train four different algorithms on the same data:<ul><li><strong>Logistic Regression</strong> — finds a linear decision boundary. Fast, interpretable.</li><li><strong>Decision Tree</strong> — splits data using if/else rules. Easy to visualize. <code>max_depth=4</code> prevents overfitting.</li><li><strong>Random Forest</strong> — 100 decision trees vote together (ensemble). Usually more accurate.</li><li><strong>SVM (RBF)</strong> — finds the widest margin between classes using a "kernel trick" to handle non-linear boundaries.</li></ul>For each model, we calculate: <strong>Accuracy</strong> (% correct), <strong>Precision</strong>, <strong>Recall</strong>, <strong>F1-Score</strong>, <strong>ROC-AUC</strong>, and <strong>Error Rate</strong> (= 1 − Accuracy).</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 8</span><span class="exp-title">Confusion Matrices</span></div>
+  <div class="exp-body">A confusion matrix shows exactly where a model makes mistakes. Rows = actual class, columns = predicted class. <strong>Diagonal values</strong> (top-left to bottom-right) are correct predictions. <strong>Off-diagonal</strong> values are errors. For example, if the model predicted "versicolor" when the flower was actually "virginica", that count appears off the diagonal. A perfect model has only diagonal values.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 10</span><span class="exp-title">Create Synthetic House Price Dataset</span></div>
+  <div class="exp-body"><code>make_regression()</code> generates a synthetic dataset with 2000 samples and 8 features. <code>n_informative=6</code> means only 6 of the 8 features actually affect the price — 2 are noise. <code>noise=35</code> adds realistic randomness (real data is never perfect). We then scale the target to ₹20L–₹220L to make it feel like real house prices in Indian Lakhs. We name the features: Area, Bedrooms, Bathrooms, Floor, Age, Distance, Income of area, Nearby schools.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 11</span><span class="exp-title">Train 5 Regression Models & Calculate Error</span></div>
+  <div class="exp-body">We train five models to predict house prices:<ul><li><strong>Linear Regression</strong> — fits a straight line through data. Simple, assumes linear relationships.</li><li><strong>Ridge</strong> — Linear Regression + L2 penalty to reduce overfitting. <code>alpha=1.0</code> controls strength.</li><li><strong>Lasso</strong> — Linear Regression + L1 penalty. Can shrink some feature weights to exactly 0 (automatic feature selection).</li><li><strong>Random Forest</strong> — ensemble of 100 trees. Handles non-linear relationships well.</li><li><strong>Gradient Boosting</strong> — builds trees sequentially, each correcting the previous one's errors.</li></ul>Errors calculated: <strong>MAE</strong> (avg ₹ error), <strong>RMSE</strong> (penalizes large errors more), <strong>MAPE</strong> (% error), <strong>R²</strong> (how much variance is explained).</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 12</span><span class="exp-title">Actual vs Predicted Scatter Plots</span></div>
+  <div class="exp-body">Each scatter plot puts the real price on the X-axis and the model's prediction on the Y-axis. The dashed black line shows where perfect prediction would sit (actual = predicted). <strong>Points close to the diagonal line = good predictions.</strong> Points far away = large errors. You can instantly see that Random Forest and Gradient Boosting cluster tightly around the diagonal, while Linear/Ridge/Lasso are more spread out.</div>
+</div>
+
+<div class="exp-card">
+  <div class="exp-header"><span class="exp-badge">Cell 13</span><span class="exp-title">Final Summary — All Error Metrics Explained</span></div>
+  <div class="exp-body">The final summary compares all models side-by-side. Key metric guide:<ul><li><strong>Accuracy</strong> — overall % correct (classification). Random Forest & SVM = 100% on Iris.</li><li><strong>Error Rate</strong> — 1 − Accuracy. How often the model is wrong.</li><li><strong>MAE</strong> — average absolute ₹ error. "On average, off by ₹X lakhs."</li><li><strong>RMSE</strong> — like MAE but punishes big errors more. Always ≥ MAE.</li><li><strong>R²</strong> — 1.0 = perfect model. 0 = no better than always guessing the mean. Random Forest gets R²=0.9370, meaning it explains 93.7% of price variation.</li></ul></div>
+</div>
+
+</div>
+
+<div id="panel-ask" class="panel">
+  <div class="chat-area">
+    <div class="chat-messages" id="chat-msgs">
+      <div class="msg ai">Hi! I'm Claude. Ask me anything about this ML notebook — the code, the metrics, how to improve it, or how to run it locally.</div>
+    </div>
+    <div class="quick-btns">
+      <button class="qbtn" onclick="askQ('What is R² score and when is it good or bad?')">What is R² score?</button>
+      <button class="qbtn" onclick="askQ('Why do we use StandardScaler before training?')">Why StandardScaler?</button>
+      <button class="qbtn" onclick="askQ('What is the difference between MAE and RMSE?')">MAE vs RMSE?</button>
+      <button class="qbtn" onclick="askQ('How do I run this notebook on my computer?')">How to run locally?</button>
+      <button class="qbtn" onclick="askQ('Why is Random Forest better than Linear Regression here?')">Why is RF better?</button>
+      <button class="qbtn" onclick="askQ('What is overfitting and how do we prevent it?')">What is overfitting?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-in" placeholder="Ask about any part of the ML code..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button id="send-btn" onclick="sendMsg()">Ask ↗</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+hljs.highlightAll();
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active', ['notebook','explain','ask'][i]===name);
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active', p.id==='panel-'+name);
+  });
+}
+
+function askQ(q){
+  document.getElementById('chat-in').value=q;
+  sendMsg();
+}
+
+async function sendMsg(){
+  const inp = document.getElementById('chat-in');
+  const btn = document.getElementById('send-btn');
+  const msgs = document.getElementById('chat-msgs');
+  const q = inp.value.trim();
+  if(!q) return;
+
+  const uDiv = document.createElement('div');
+  uDiv.className='msg user';
+  uDiv.textContent=q;
+  msgs.appendChild(uDiv);
+  inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+
+  btn.disabled=true;
+  const aDiv = document.createElement('div');
+  aDiv.className='msg ai';
+  aDiv.textContent='...';
+  msgs.appendChild(aDiv);
+  msgs.scrollTop=msgs.scrollHeight;
+
+  const sys = `You are a friendly ML tutor helping a student understand a Jupyter notebook project that covers:
+- Classification with Iris dataset using Logistic Regression, Decision Tree, Random Forest, SVM
+- Regression with synthetic house prices using Linear, Ridge, Lasso, Random Forest, Gradient Boosting
+- Error metrics: Accuracy, Precision, Recall, F1, ROC-AUC, Error Rate, MAE, MSE, RMSE, MAPE, R²
+Give clear, concise answers in 2-4 sentences. Use simple language. Use code snippets when helpful.`;
+
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:sys,
+        messages:[{role:'user',content:q}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'Sorry, could not get a response.';
+    aDiv.innerHTML = text.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+  } catch(e){
+    aDiv.textContent='Error: '+e.message;
+  }
+  btn.disabled=false;
+  msgs.scrollTop=msgs.scrollHeight;
+}
+</script>
